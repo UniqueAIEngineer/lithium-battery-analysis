@@ -89,7 +89,7 @@ python -m pytest
 ## ファイル
 
 - `app.py`：判定画面（Streamlit）
-- `queen.joblib`：学習済みモデル（ランダムフォレスト、入力 Re_ratio・Rct、判定の線 0.2）
+- `random_forest_model.joblib`：学習済みモデル（ランダムフォレスト、入力 Re_ratio・Rct、判定の線 0.2）
 - `01_explore.ipynb`：データの確認から検証までの記録
 - `judge.py`：比較用の線1本のルール
 - `test_judge.py`：テスト

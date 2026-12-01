@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import joblib
 
-model, FEATS, P = joblib.load("queen.joblib")
+model, FEATS, P = joblib.load("random_forest_model.joblib")
 
 st.title("バッテリ劣化判定ツール v6")
 st.caption("内部抵抗（Re・Rct）から劣化を判定します。容量は使いません")

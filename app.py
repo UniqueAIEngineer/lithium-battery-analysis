@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import joblib
 
-model, FEATS, P = joblib.load("random_forest_model.joblib")
+model, FEATS, LOW, HIGH = joblib.load("random_forest_model.joblib")
 
 st.title("バッテリ劣化判定ツール v6")
 st.caption("内部抵抗（Re・Rct）から劣化を判定します。容量は使いません")
@@ -21,24 +21,16 @@ if st.button("判定"):
     st.write("劣化の確率:", round(prob, 2))
     st.progress(float(prob))
 
-    conf = max(prob, 1 - prob)
-    if conf > 0.9:
-        st.write("確信度：非常に高い")
-    elif conf > 0.7:
-        st.write("確信度：高い")
-    elif conf > 0.6:
-        st.write("確信度：中程度")
-    else:
-        st.write("確信度：要追加調査")
-       
-    if prob >= P:
-        st.error("劣化の可能性あり")
+    if prob >= HIGH:
+        st.error("警報：劣化の可能性が高い（交換を検討してください）")
+    elif prob >= LOW:
+        st.warning("注意：要確認（容量を測って確かめてください）")
     else:
         st.success("正常です")
 
 with st.expander("判定基準の説明"):
-    st.markdown("""
-- 劣化の確率が 0.2 以上なら「劣化の可能性あり」
-- 線を 0.2 と低めにしているのは、劣化の見逃しを減らすため
-- 確信度：90%以上 非常に高い／70%以上 高い／60%以上 中程度／それ未満 要追加調査
+    st.markdown(f"""
+- 劣化の確率が {HIGH} 以上なら「警報」、{LOW} 以上 {HIGH} 未満なら「注意」、{LOW} 未満なら「正常」
+- {LOW} の線：劣化の見逃しを少なくするために低めに置いた
+- {HIGH} の線：これを超えると、警報で拾える劣化が大きく減るため
 """)

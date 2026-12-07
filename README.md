@@ -1,4 +1,5 @@
 # リチウムイオン電池 劣化判定ツール v6
+**アプリ：** https://lithium-battery-judge.streamlit.app （ブラウザで開くだけで試せます）
 
 ## 1. 概要
 

@@ -4,7 +4,7 @@ import joblib
 
 model, FEATS, LOW, HIGH = joblib.load("random_forest_model.joblib")
 
-st.title("バッテリ劣化判定ツール v6")
+st.title("バッテリ劣化判定ツール")
 st.caption("内部抵抗（Re・Rct）から劣化を判定します。容量は使いません")
 st.caption("学習データの範囲：Re 0.036〜0.107 Ω、Rct 0.060〜0.139 Ω（範囲外の値は判定の信頼性が下がります）")
 
